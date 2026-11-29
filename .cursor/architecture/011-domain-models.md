@@ -17,15 +17,14 @@ Every **table / API entity** lives in **`src/model/{entity}.ts`** (singular keba
 ```text
 src/model/
   appointment.ts
-  feed-log.ts
-  therapy-exercise.ts
+  hospital.ts
   index.ts
 ```
 
 Import through the barrel:
 
 ```ts
-import type { FeedLog } from '@/model';
+import type { Hospital } from '@/model';
 ```
 
 ### 2) What belongs here

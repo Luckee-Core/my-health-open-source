@@ -13,10 +13,6 @@ import {
   researchNotesBuilderReducer,
   specialtiesBuilderReducer,
   symptomLogsBuilderReducer,
-  therapyExerciseImportBuilderReducer,
-  therapyExercisesBuilderReducer,
-  feedFormulasBuilderReducer,
-  feedLogsBuilderReducer,
   morningCheckInBuilderReducer,
 } from './builders';
 import {
@@ -33,9 +29,6 @@ import {
   currentResearchNoteReducer,
   currentSpecialtyReducer,
   currentSymptomLogReducer,
-  currentTherapyExerciseReducer,
-  currentFeedFormulaReducer,
-  currentFeedLogReducer,
 } from './current';
 import {
   allergiesReducer,
@@ -57,12 +50,6 @@ import {
   specialtiesReducer,
   symptomDefinitionsReducer,
   symptomLogsReducer,
-  therapyExerciseImportAiExchangesReducer,
-  therapyExerciseLogsReducer,
-  therapyExercisesReducer,
-  feedFormulasReducer,
-  feedLogsReducer,
-  speechTherapyConsumptionReducer,
   vitalSignsReducer,
 } from './dumps';
 
@@ -86,13 +73,7 @@ export const rootReducer = combineReducers({
   referrals: referralsReducer,
   insuranceCoverages: insuranceCoveragesReducer,
   healthImports: healthImportsReducer,
-  therapyExercises: therapyExercisesReducer,
-  therapyExerciseLogs: therapyExerciseLogsReducer,
-  feedFormulas: feedFormulasReducer,
-  feedLogs: feedLogsReducer,
-  speechTherapyConsumption: speechTherapyConsumptionReducer,
   llmModels: llmModelsReducer,
-  therapyExerciseImportAiExchanges: therapyExerciseImportAiExchangesReducer,
   allergiesBuilder: allergiesBuilderReducer,
   medicationsBuilder: medicationsBuilderReducer,
   conditionsBuilder: conditionsBuilderReducer,
@@ -106,10 +87,6 @@ export const rootReducer = combineReducers({
   symptomLogsBuilder: symptomLogsBuilderReducer,
   researchNotesBuilder: researchNotesBuilderReducer,
   healthImportBuilder: healthImportBuilderReducer,
-  therapyExerciseImportBuilder: therapyExerciseImportBuilderReducer,
-  therapyExercisesBuilder: therapyExercisesBuilderReducer,
-  feedFormulasBuilder: feedFormulasBuilderReducer,
-  feedLogsBuilder: feedLogsBuilderReducer,
   morningCheckInBuilder: morningCheckInBuilderReducer,
   currentHospital: currentHospitalReducer,
   currentAllergy: currentAllergyReducer,
@@ -124,7 +101,4 @@ export const rootReducer = combineReducers({
   currentSymptomLog: currentSymptomLogReducer,
   currentResearchNote: currentResearchNoteReducer,
   currentHealthImportDraft: currentHealthImportDraftReducer,
-  currentTherapyExercise: currentTherapyExerciseReducer,
-  currentFeedFormula: currentFeedFormulaReducer,
-  currentFeedLog: currentFeedLogReducer,
 });

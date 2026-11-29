@@ -5,8 +5,6 @@ import { ConditionsOverview } from './conditions-overview';
 import { MedicationRemindersOverview } from './medication-reminders';
 import { MorningCheckInOverview } from './morning-check-in-overview';
 import { RecentJournal } from './recent-journal';
-import { SpeechTherapyOverview } from './speech-therapy-overview';
-import { TubeFeedOverview } from './tube-feed-overview';
 import { UpcomingVisits } from './upcoming-visits';
 
 export const DashboardPage = () => {
@@ -21,8 +19,6 @@ export const DashboardPage = () => {
         </div>
       </div>
       <div className={styles.priorityStack}>
-        <TubeFeedOverview />
-        <SpeechTherapyOverview />
         <MedicationRemindersOverview />
       </div>
       <div className={styles.grid}>

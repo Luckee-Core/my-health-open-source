@@ -3,8 +3,6 @@
 import { useEffect, useMemo } from 'react';
 import { batchCheckInThunk, hydrateMorningCheckInThunk } from '@/store/thunks';
 import { useAppDispatch, useAppSelector } from '@/store';
-import { TodayTracker } from '@/packages/speech-therapy/today-tracker';
-import { FeedSnapshotForm } from '@/packages/tube-feed/snapshot-form';
 import { MorningCheckInSymptoms } from './symptoms';
 
 export const MorningCheckInPage = () => {
@@ -55,22 +53,6 @@ export const MorningCheckInPage = () => {
       {builder.saveError && <p className={styles.error}>{builder.saveError}</p>}
       {builder.saveStatus === 'success' && <p className={styles.success}>Check-in saved.</p>}
 
-      <section className={styles.therapySection}>
-        <h2 className={styles.sectionTitle}>Tube feed</h2>
-        <p className={styles.sectionSubtitle}>
-          Log this morning’s pump numbers.
-        </p>
-        <FeedSnapshotForm variant="compact" />
-      </section>
-
-      <section className={styles.therapySection}>
-        <h2 className={styles.sectionTitle}>Speech therapy</h2>
-        <p className={styles.sectionSubtitle}>
-          Log homework progress now — updates save immediately.
-        </p>
-        <TodayTracker variant="compact" showTimer incompleteFirst />
-      </section>
-
       {builder.isLoading ? (
         <p className={styles.muted}>Loading symptoms…</p>
       ) : sortedDefinitions.length === 0 ? (
@@ -90,10 +72,5 @@ const styles = {
   primaryButton: `rounded-md bg-gray-900 px-3 py-1.5 text-sm text-white shrink-0 disabled:opacity-50`,
   error: `text-sm text-red-600`,
   success: `text-sm text-green-700`,
-  therapySection: `
-    rounded-lg border border-gray-200 bg-white p-4 space-y-3
-  `,
-  sectionTitle: `text-base font-semibold text-gray-900`,
-  sectionSubtitle: `text-sm text-gray-600`,
   muted: `text-sm text-gray-500`,
 } as const;

@@ -26,16 +26,4 @@ export {
   insuranceCoveragesReducer,
 } from './insurance-coverages';
 export { HealthImportsActions, healthImportsReducer } from './health-imports';
-export { TherapyExercisesActions, therapyExercisesReducer } from './therapy-exercises';
-export { TherapyExerciseLogsActions, therapyExerciseLogsReducer } from './therapy-exercise-logs';
-export { FeedFormulasActions, feedFormulasReducer } from './feed-formulas';
-export { FeedLogsActions, feedLogsReducer } from './feed-logs';
 export { LlmModelsActions, llmModelsReducer } from './llm-models';
-export {
-  SpeechTherapyConsumptionActions,
-  speechTherapyConsumptionReducer,
-} from './speech-therapy-consumption';
-export {
-  TherapyExerciseImportAiExchangesActions,
-  therapyExerciseImportAiExchangesReducer,
-} from './therapy-exercise-import-ai-exchanges';
