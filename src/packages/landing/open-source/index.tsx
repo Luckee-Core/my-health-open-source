@@ -65,7 +65,7 @@ const styles = {
   heading: `mt-6 max-w-3xl text-3xl md:text-4xl font-semibold tracking-tight leading-tight`,
   accent: `text-primary`,
   lead: `mt-5 max-w-2xl text-muted-foreground leading-relaxed`,
-  repos: `mt-10 grid gap-5 md:grid-cols-2`,
+  repos: `mt-10 grid gap-5 md:grid-cols-3`,
   repoCard: `
     group rounded-xl border border-border bg-card p-6 transition-all
     hover:border-primary hover:shadow-md

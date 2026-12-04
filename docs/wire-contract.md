@@ -9,7 +9,8 @@ Express canonical contract: [my-health-open-source-express-server/docs/oss/wire-
 | Layer | Default port | Primary env |
 | --- | --- | --- |
 | Web | 3000 | — |
-| Express | 3009 | `DATABASE_URL` |
+| Express | 3009 | `STORAGE_URL` + `STORAGE_SECRET` (direct) or main gateway vars |
+| Storage | 3080 | `DATABASE_URL` (Postgres `my_health`) |
 | Web → Express | — | `NEXT_PUBLIC_API_URL` (default `http://localhost:3009`) |
 
 ## Web fetch paths
@@ -17,6 +18,7 @@ Express canonical contract: [my-health-open-source-express-server/docs/oss/wire-
 | Consumer | Method | Path | Notes |
 | --- | --- | --- | --- |
 | Dashboard thunks | REST | `/api/data/*` | Via `getApiClient()` per ADR 004 |
+| `loadSpeechTodayThunk` | GET | `/api/data/speech/today?date=` | Read-only speech + tube feed; `unavailable: true` when speech is down |
 | Docs layout + `/docs/api` | GET | `/api-docs.json` | Via `getApiDocsCatalogCached()` — no Redux, no BFF |
 
 ## Documentation site

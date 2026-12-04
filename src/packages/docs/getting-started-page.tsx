@@ -7,7 +7,7 @@ import {
 import { docsArticleStyles as styles } from "./article-styles";
 
 const EXPRESS_WIRE_CONTRACT_URL =
-  "https://github.com/matthewruiz/my-health-open-source-express-server/blob/main/docs/oss/wire-contract.md";
+  "https://github.com/Luckee-Core/my-health-open-source-express-server/blob/main/docs/oss/wire-contract.md";
 
 export const GettingStartedPage = () => {
   return (
@@ -16,16 +16,17 @@ export const GettingStartedPage = () => {
       <p className={styles.lead}>
         My Health is a <strong>self-hosted care dashboard</strong> for tracking appointments, your care team,
         focus areas, and daily notes on <strong>your</strong> on-device Postgres database. This page walks through running
-        the <strong>web + Express pair</strong> locally.
+        the <strong>web + Express + storage</strong> trio locally.
       </p>
 
       <section className={styles.section}>
         <h2 className={styles.h2}>What you are running</h2>
         <p className={styles.p}>
-          Self-hosted My Health is <strong>two repositories</strong>: a <strong>Next.js</strong> dashboard
-          (TypeScript, Redux) and an <strong>Express</strong> API for{" "}
-          <code className={styles.code}>/api/data</code> REST CRUD. Clone both, configure environment
-          variables, apply Postgres SQL migrations with <code className={styles.code}>psql</code>, and keep both processes running while you develop.
+          Self-hosted My Health is <strong>three repositories</strong>: a <strong>Next.js</strong> dashboard
+          (TypeScript, Redux), an <strong>Express</strong> API for{" "}
+          <code className={styles.code}>/api/data</code> REST, and a <strong>storage</strong> server
+          (<code className={styles.code}>my-health-storage-express-server</code>) that owns the Postgres schema and CRUD.
+          The API has no database; it calls storage. Start storage, then the API, then the web app.
         </p>
       </section>
 
@@ -80,7 +81,7 @@ export const GettingStartedPage = () => {
       <section className={styles.section}>
         <h2 className={styles.h2}>1. Express API</h2>
         <p className={styles.p}>
-          Start the API first. Apply database SQL per the Express{" "}
+          Start storage first, then the API. Setup steps are in the Express{" "}
           <a
             href={EXPRESS_WIRE_CONTRACT_URL}
             className={styles.link}
@@ -92,11 +93,16 @@ export const GettingStartedPage = () => {
           .
         </p>
         <pre className={styles.codeBlock}>
-          {`cd my-health-open-source-express-server
-cp .env.example .env
-# Set DATABASE_URL (see Express docs/how-to/local-postgres-mac.md)
-# Apply migrations/*.sql with psql
+          {`# 1. Storage (owns Postgres my_health)
+cd my-health-storage-express-server
+createdb my_health
+cp .env.example .env   # DATABASE_URL, STORAGE_DISPATCHER_SECRET
+npm install && npm run db:apply-migrations && npm run dev   # :3080
 
+# 2. Express API (no database)
+cd ../my-health-open-source-express-server
+cp .env.example .env   # CANONICAL_DATA_ACCESS_MODE=direct,
+                       # STORAGE_URL=http://127.0.0.1:3080, STORAGE_SECRET=<same secret>
 npm install
 npm run dev`}
         </pre>

@@ -34,7 +34,7 @@ This project is a **self-hosted health data dashboard** intended for local or tr
 
 ### Out of scope (by design for OSS v1)
 
-- Missing API authentication on the companion Express server when run on localhost for personal use. See the companion repo `SECURITY.md` and [wire contract](https://github.com/matthewruiz/my-health-open-source-express-server/blob/main/docs/oss/wire-contract.md).
+- Missing API authentication on the companion Express server when run on localhost for personal use. See the companion repo `SECURITY.md` and [wire contract](https://github.com/Luckee-Core/my-health-open-source-express-server/blob/main/docs/oss/wire-contract.md).
 
 ## Threat model (web)
 

@@ -9,7 +9,7 @@ export const DocsOverviewPage = () => {
       <p className={styles.lead}>
         My Health is a <strong>self-hosted care dashboard</strong> — appointments, doctors, hospitals,
         specialties, focus areas, and daily notes on <strong>your</strong> on-device Postgres database. These docs
-        cover running the web + Express pair locally and browsing the HTTP API.
+        cover running the web + Express + storage trio locally and browsing the HTTP API.
       </p>
 
       <section className={styles.section}>

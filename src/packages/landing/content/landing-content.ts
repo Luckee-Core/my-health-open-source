@@ -8,6 +8,8 @@ export const GITHUB_API_URL =
   process.env.NEXT_PUBLIC_GITHUB_API_URL ??
   `https://github.com/${githubOrg}/my-health-open-source-express-server`;
 
+export const GITHUB_STORAGE_URL = `https://github.com/${githubOrg}/my-health-storage-express-server`;
+
 export const DOCS_URL =
   process.env.NEXT_PUBLIC_DOCS_URL ?? '/docs';
 
@@ -96,7 +98,7 @@ export const LANDING_HEALTH_RECORD_HEADING = 'Between visits,';
 export const LANDING_HEALTH_RECORD_HEADING_ACCENT = 'the story should not live in Notes.app.';
 
 export const LANDING_HEALTH_RECORD_LEAD =
-  'Medical history events on a timeline, symptom logs when something flares, and research notes you can open on a detail page — same Postgres database as appointments, not another silo.';
+  'Medical history events on a timeline, symptom logs when something flares, and research notes you can open on a detail page — same database as appointments, not another silo.';
 
 export const LANDING_HEALTH_RECORD_TIMELINE = [
   { date: 'Mar 2026', title: 'MRI lumbar — radiology report filed', tag: 'Imaging' },
@@ -125,19 +127,19 @@ export const LANDING_CARE_TEAM_CARDS = [
   },
 ] as const;
 
-export const LANDING_ARCHITECTURE_HEADING = 'Two repos, one wire contract —';
+export const LANDING_ARCHITECTURE_HEADING = 'Three repos, one wire contract —';
 export const LANDING_ARCHITECTURE_HEADING_ACCENT = 'the split I use on OSS dashboards.';
 
 export const LANDING_ARCHITECTURE_LEAD =
-  'Browser app in Next.js. CRUD in a thin Express service. Postgres holds the rows on your machine. Redux manual thunks on the web side; handlers stay thin on the API. Clone both, create my_health, run locally.';
+  'Browser app in Next.js. A thin Express API. A storage server owns Postgres and the SQL, so the rows stay on your machine. Redux manual thunks on the web side; handlers stay thin on the API. Clone all three, create my_health, run locally.';
 
-export const LANDING_ARCHITECTURE_CARD_TITLE = 'Clone both repos, wire local Postgres';
+export const LANDING_ARCHITECTURE_CARD_TITLE = 'Clone three repos, wire local Postgres';
 
 export const LANDING_OPEN_SOURCE_HEADING = 'Next.js front end,';
 export const LANDING_OPEN_SOURCE_HEADING_ACCENT = 'Express data service.';
 
 export const LANDING_OPEN_SOURCE_LEAD =
-  'MIT license. SQL migrations in the API repo. No database credentials in the browser — only NEXT_PUBLIC_API_URL. Fork it, self-host it, or strip pieces for your own health stack.';
+  'MIT license. SQL migrations in the storage repo. No database credentials in the browser — only NEXT_PUBLIC_API_URL. Fork it, self-host it, or strip pieces for your own health stack.';
 
 export const LANDING_REPOS = [
   {
@@ -149,14 +151,21 @@ export const LANDING_REPOS = [
   {
     tag: 'api',
     name: 'my-health-open-source-express-server',
-    body: 'Express /api/data CRUD backed by on-device Postgres. Managed pool at startup; one handler file per route.',
+    body: 'Express /api/data REST with no database of its own: every read and write goes to the storage server. One handler file per route.',
     href: GITHUB_API_URL,
+  },
+  {
+    tag: 'storage',
+    name: 'my-health-storage-express-server',
+    body: 'Owns Postgres my_health: migrations, one CRUD function per file, multi-table transactions. Loopback only.',
+    href: GITHUB_STORAGE_URL,
   },
 ] as const;
 
 export const LANDING_CLI_COMMANDS = [
   `git clone ${GITHUB_WEB_URL}.git`,
   `git clone ${GITHUB_API_URL}.git`,
+  `git clone ${GITHUB_STORAGE_URL}.git`,
 ] as const;
 
 export const LANDING_FINAL_CTA_KICKER = 'GET STARTED';

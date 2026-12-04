@@ -10,7 +10,9 @@ Standard commands are in `README.md` and `package.json` scripts — don't duplic
 
 ### Services / ports
 - Web app: `npm run dev` (Next.js + Turbopack) on port **3000**. Landing at `/`, dashboard at `/dashboard`, plus per-entity routes (e.g. `/hospitals`, `/doctors`, `/appointments`).
-- Backend dependency: the Express API on port 3009 must be running (and its Postgres started). See that repo's `AGENTS.md` for how to start Postgres (`sudo pg_ctlcluster 16 main start`) and the API (`npm run dev`).
+- Backend dependency: the Express API on port 3009 must be running, and it needs `my-health-storage-express-server` (port 3080, owns Postgres `my_health`) running in turn. Start Postgres, then storage, then the API (see the Express README).
+- Speech cards: the API's `GET /api/data/speech/today` needs `SPEECH_API_URL` or the gateway; without it the cards show "Speech data unavailable" (expected).
+- Next dev blocks its dev assets for the `127.0.0.1` origin; open the app at `http://localhost:<port>` (or the page never hydrates).
 
 ### Env file (git-ignored, recreate if missing)
 - `.env.local` is git-ignored and lives only in the working tree / snapshot. If missing, recreate from `.env.example`; the only required value is:
