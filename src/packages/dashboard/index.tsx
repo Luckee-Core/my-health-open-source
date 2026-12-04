@@ -5,6 +5,8 @@ import { ConditionsOverview } from './conditions-overview';
 import { MedicationRemindersOverview } from './medication-reminders';
 import { MorningCheckInOverview } from './morning-check-in-overview';
 import { RecentJournal } from './recent-journal';
+import { SpeechTherapyOverview } from './speech-therapy-overview';
+import { TubeFeedOverview } from './tube-feed-overview';
 import { UpcomingVisits } from './upcoming-visits';
 
 export const DashboardPage = () => {
@@ -14,7 +16,7 @@ export const DashboardPage = () => {
         <div>
           <h1 className={styles.title}>Dashboard</h1>
           <p className={styles.subtitle}>
-            Medication reminders, upcoming visits, journal notes, and your care team at a glance.
+            Medication reminders, upcoming visits, speech therapy and tube feed, journal notes, and your care team at a glance.
           </p>
         </div>
       </div>
@@ -24,6 +26,8 @@ export const DashboardPage = () => {
       <div className={styles.grid}>
         <UpcomingVisits />
         <MorningCheckInOverview />
+        <SpeechTherapyOverview />
+        <TubeFeedOverview />
         <RecentJournal />
         <ConditionsOverview />
         <CareTeamOverview />

@@ -65,3 +65,8 @@ export {
 } from './health-import';
 export type { LlmModel } from './llm-model';
 export { DEFAULT_LLM_MODEL } from './llm-model';
+export * from './therapy-exercise';
+export * from './therapy-exercise-log';
+export * from './feed-log';
+export * from './feed-formula';
+export * from './speech-today';

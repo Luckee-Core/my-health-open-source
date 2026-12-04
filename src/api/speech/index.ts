@@ -1,0 +1,1 @@
+export { getSpeechToday } from './client';

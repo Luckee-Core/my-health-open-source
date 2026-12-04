@@ -18,3 +18,4 @@ export * from './referrals';
 export * from './insurance-coverages';
 export * from './health-imports';
 export * from './health-import';
+export * from './speech';

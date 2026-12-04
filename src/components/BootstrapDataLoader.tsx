@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { loadBootstrapDataThunk } from '@/store/thunks';
+import { loadBootstrapDataThunk, loadSpeechTodayThunk } from '@/store/thunks';
 import { useAppDispatch } from '@/store';
 
 export const BootstrapDataLoader = ({ children }: { children: React.ReactNode }) => {
@@ -9,6 +9,7 @@ export const BootstrapDataLoader = ({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     void dispatch(loadBootstrapDataThunk());
+    void dispatch(loadSpeechTodayThunk());
   }, [dispatch]);
 
   return <>{children}</>;

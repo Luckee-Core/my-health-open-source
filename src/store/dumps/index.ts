@@ -27,3 +27,8 @@ export {
 } from './insurance-coverages';
 export { HealthImportsActions, healthImportsReducer } from './health-imports';
 export { LlmModelsActions, llmModelsReducer } from './llm-models';
+export { TherapyExercisesActions, therapyExercisesReducer } from './therapy-exercises';
+export { TherapyExerciseLogsActions, therapyExerciseLogsReducer } from './therapy-exercise-logs';
+export { FeedLogsActions, feedLogsReducer } from './feed-logs';
+export { FeedFormulasActions, feedFormulasReducer } from './feed-formulas';
+export { SpeechStatusActions, speechStatusReducer } from './speech-status';
